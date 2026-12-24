@@ -1,0 +1,24 @@
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+**/.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing and development
+.pytest_cache/
+.mypy_cache/
+.vscode/
+
+# Local datasets and portfolio data
+src/data/raw/
+src/data/processed/
+
+# Operating system
+.DS_Store
+Thumbs.db
