@@ -10,8 +10,12 @@ from backend.app.core.database import (
 
 # Import models to register their metadata
 from backend.app import models
-
 from backend.app.api.portfolio import router as portfolio_router
+from backend.app.api.broker import router as broker_router
+
+from backend.app.api.market_data import (
+    router as market_data_router
+)
 
 
 @asynccontextmanager
@@ -60,3 +64,5 @@ def database_check():
 
 
 app.include_router(portfolio_router)
+app.include_router(broker_router)
+app.include_router(market_data_router)
