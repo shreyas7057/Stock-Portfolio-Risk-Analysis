@@ -114,3 +114,22 @@ class AngelOneService:
             )
 
         return response.get("data") or []
+
+
+    def search_scrip(self, exchange, searchscrip):
+
+        if self.client is None:
+            self.connect()
+
+        response = self.client.searchScrip(
+            exchange,
+            searchscrip
+        )
+
+        if not response or response.get("status") is not True:
+            raise RuntimeError(
+                f"Angel One search failed: "
+                f"{response.get('message') if response else 'No response'}"
+            )
+
+        return response.get("data") or []

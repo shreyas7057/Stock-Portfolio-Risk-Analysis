@@ -17,6 +17,8 @@ from backend.app.api.market_data import (
     router as market_data_router
 )
 
+from backend.app.api.risk import router as risk_router
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -66,3 +68,4 @@ def database_check():
 app.include_router(portfolio_router)
 app.include_router(broker_router)
 app.include_router(market_data_router)
+app.include_router(risk_router)
